@@ -1,0 +1,53 @@
+# token-audit pricing file
+#
+# EXAMPLE PLACEHOLDER RATES. THESE ARE NOT REAL PRICES.
+#
+# Every rate below is the made-up value 1.00 so the file parses and the cost
+# columns have something to show. Before trusting any cost figure:
+#
+#   1. Look up the current per-model prices from your provider.
+#   2. Replace every rate below with the real value.
+#   3. Set `placeholder = false`.
+#
+# While `placeholder = true`, token-audit labels every cost it prints as a
+# placeholder.
+#
+# Rates are per one million tokens, in the currency named below.
+
+placeholder = true
+currency = "USD"
+
+# One [[models]] table per model family. `match` is a shell-style pattern
+# compared against the model name in the logs (run `token-audit models` to see
+# the names you have). Tables are tried top to bottom and the first match wins.
+#
+#   input           uncached input tokens
+#   output          output tokens
+#   cache_write     cache creation tokens (5 minute lifetime)
+#   cache_write_1h  cache creation tokens (1 hour lifetime); optional,
+#                   defaults to cache_write
+#   cache_read      cache read tokens
+
+[[models]]
+match = "claude-opus-*"
+input = 1.00
+output = 1.00
+cache_write = 1.00
+cache_write_1h = 1.00
+cache_read = 1.00
+
+[[models]]
+match = "claude-sonnet-*"
+input = 1.00
+output = 1.00
+cache_write = 1.00
+cache_write_1h = 1.00
+cache_read = 1.00
+
+[[models]]
+match = "claude-haiku-*"
+input = 1.00
+output = 1.00
+cache_write = 1.00
+cache_write_1h = 1.00
+cache_read = 1.00
